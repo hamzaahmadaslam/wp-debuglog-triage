@@ -1,0 +1,42 @@
+{
+  "name": "wp-debuglog-triage",
+  "version": "1.0.0",
+  "description": "Group a WordPress debug.log by message, attribute each group to core, a plugin or a theme, and rank the groups by kind and urgency with Jev.",
+  "type": "module",
+  "bin": {
+    "wp-debuglog-triage": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "example": "node examples/build.mjs"
+  },
+  "keywords": [
+    "wordpress",
+    "debug.log",
+    "php",
+    "error-log",
+    "triage",
+    "cli",
+    "typesafe",
+    "jev"
+  ],
+  "author": "Hamza Ahmad Aslam (https://hamzaahmadaslam.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzaahmadaslam/wp-debuglog-triage.git"
+  },
+  "homepage": "https://github.com/hamzaahmadaslam/wp-debuglog-triage#readme",
+  "bugs": {
+    "url": "https://github.com/hamzaahmadaslam/wp-debuglog-triage/issues"
+  }
+}

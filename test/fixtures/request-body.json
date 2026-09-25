@@ -1,0 +1,130 @@
+{
+  "model": "jev-latest",
+  "state": {
+    "about": "Groups of entries from one WordPress debug.log. Each group is one message that was logged one or more times. Paths are relative to the WordPress folder.",
+    "groups": {
+      "g01": {
+        "level": "PHP Deprecated",
+        "message": "Creation of dynamic property Demo_Widget::$title is deprecated in wp-content/plugins/demo-widgets/src/class-widget.php on line 30",
+        "source": "plugin demo-widgets",
+        "occurrences": "a few times",
+        "seen_in_last_24_hours_of_log": "yes"
+      },
+      "g02": {
+        "level": "PHP Warning",
+        "message": "Undefined array key \"demo_mode\" in wp-content/themes/demo-theme/functions.php on line 12",
+        "source": "theme demo-theme",
+        "occurrences": "once",
+        "seen_in_last_24_hours_of_log": "yes"
+      },
+      "g03": {
+        "level": "PHP Fatal error",
+        "message": "Uncaught Error: Call to undefined function demo_widgets_render() in wp-content/themes/demo-theme/sidebar.php:7",
+        "stack_trace": [
+          "wp-includes/template.php(812): require_once()",
+          "wp-includes/template.php(745): load_template('<str>', true, Array)"
+        ],
+        "source": "theme demo-theme",
+        "occurrences": "once",
+        "seen_in_last_24_hours_of_log": "yes"
+      },
+      "g04": {
+        "level": "WordPress database error",
+        "message": "Duplicate entry '<str>' for key 'slug' for query INSERT INTO wp_demo_items (slug, title) VALUES ('<str>', '<str>') made by do_action('init'), WP_Hook->do_action, Demo_Widgets_Store->save",
+        "source": "plugin demo-widgets (guessed from a function name)",
+        "occurrences": "once",
+        "seen_in_last_24_hours_of_log": "yes"
+      }
+    }
+  },
+  "questions": {
+    "g01_kind": {
+      "type": "choice",
+      "instructions": "Which kind best describes the log message in `groups.g01`?",
+      "criteria": {
+        "noise": "Expected or harmless output with no effect on visitors, data or security, such as debug or progress lines a plugin writes on purpose.",
+        "deprecation": "Code uses a PHP or WordPress function, argument, hook or behaviour that is marked deprecated. It still works today but will break in a later version.",
+        "warning": "PHP or WordPress hit a problem and carried on: a missing array key, variable or property, a null or wrong-type value, or a failed file, database or remote request.",
+        "fatal": "The request stopped on a code error: an uncaught error or exception, a parse error, or a call to an undefined function, class or method. Running out of memory or time is performance, not fatal.",
+        "security-relevant": "A sign of an attack, a compromise or an exposure: PHP running from the uploads folder, eval'd or obfuscated code, SQL errors from injected input, failed nonce or login checks, or file access outside the site.",
+        "performance": "The request ran into a resource limit or was slow: memory exhausted, maximum execution time exceeded, slow or repeated database queries, or remote requests that time out."
+      }
+    },
+    "g01_urgency": {
+      "type": "score",
+      "instructions": "How soon should someone act on the log message in `groups.g01`?",
+      "criteria": [
+        "No action needed: harmless output, or a notice with no visible effect on visitors, data or security.",
+        "Routine maintenance: works today but should be fixed before the next PHP, WordPress or plugin update, or in the next cleanup.",
+        "Fix this week: a feature fails or is degraded for some requests, or pages are slow.",
+        "Fix now: the site or an important page is down, data may be lost or damaged, or the site may be under attack or exposed."
+      ]
+    },
+    "g02_kind": {
+      "type": "choice",
+      "instructions": "Which kind best describes the log message in `groups.g02`?",
+      "criteria": {
+        "noise": "Expected or harmless output with no effect on visitors, data or security, such as debug or progress lines a plugin writes on purpose.",
+        "deprecation": "Code uses a PHP or WordPress function, argument, hook or behaviour that is marked deprecated. It still works today but will break in a later version.",
+        "warning": "PHP or WordPress hit a problem and carried on: a missing array key, variable or property, a null or wrong-type value, or a failed file, database or remote request.",
+        "fatal": "The request stopped on a code error: an uncaught error or exception, a parse error, or a call to an undefined function, class or method. Running out of memory or time is performance, not fatal.",
+        "security-relevant": "A sign of an attack, a compromise or an exposure: PHP running from the uploads folder, eval'd or obfuscated code, SQL errors from injected input, failed nonce or login checks, or file access outside the site.",
+        "performance": "The request ran into a resource limit or was slow: memory exhausted, maximum execution time exceeded, slow or repeated database queries, or remote requests that time out."
+      }
+    },
+    "g02_urgency": {
+      "type": "score",
+      "instructions": "How soon should someone act on the log message in `groups.g02`?",
+      "criteria": [
+        "No action needed: harmless output, or a notice with no visible effect on visitors, data or security.",
+        "Routine maintenance: works today but should be fixed before the next PHP, WordPress or plugin update, or in the next cleanup.",
+        "Fix this week: a feature fails or is degraded for some requests, or pages are slow.",
+        "Fix now: the site or an important page is down, data may be lost or damaged, or the site may be under attack or exposed."
+      ]
+    },
+    "g03_kind": {
+      "type": "choice",
+      "instructions": "Which kind best describes the log message in `groups.g03`?",
+      "criteria": {
+        "noise": "Expected or harmless output with no effect on visitors, data or security, such as debug or progress lines a plugin writes on purpose.",
+        "deprecation": "Code uses a PHP or WordPress function, argument, hook or behaviour that is marked deprecated. It still works today but will break in a later version.",
+        "warning": "PHP or WordPress hit a problem and carried on: a missing array key, variable or property, a null or wrong-type value, or a failed file, database or remote request.",
+        "fatal": "The request stopped on a code error: an uncaught error or exception, a parse error, or a call to an undefined function, class or method. Running out of memory or time is performance, not fatal.",
+        "security-relevant": "A sign of an attack, a compromise or an exposure: PHP running from the uploads folder, eval'd or obfuscated code, SQL errors from injected input, failed nonce or login checks, or file access outside the site.",
+        "performance": "The request ran into a resource limit or was slow: memory exhausted, maximum execution time exceeded, slow or repeated database queries, or remote requests that time out."
+      }
+    },
+    "g03_urgency": {
+      "type": "score",
+      "instructions": "How soon should someone act on the log message in `groups.g03`?",
+      "criteria": [
+        "No action needed: harmless output, or a notice with no visible effect on visitors, data or security.",
+        "Routine maintenance: works today but should be fixed before the next PHP, WordPress or plugin update, or in the next cleanup.",
+        "Fix this week: a feature fails or is degraded for some requests, or pages are slow.",
+        "Fix now: the site or an important page is down, data may be lost or damaged, or the site may be under attack or exposed."
+      ]
+    },
+    "g04_kind": {
+      "type": "choice",
+      "instructions": "Which kind best describes the log message in `groups.g04`?",
+      "criteria": {
+        "noise": "Expected or harmless output with no effect on visitors, data or security, such as debug or progress lines a plugin writes on purpose.",
+        "deprecation": "Code uses a PHP or WordPress function, argument, hook or behaviour that is marked deprecated. It still works today but will break in a later version.",
+        "warning": "PHP or WordPress hit a problem and carried on: a missing array key, variable or property, a null or wrong-type value, or a failed file, database or remote request.",
+        "fatal": "The request stopped on a code error: an uncaught error or exception, a parse error, or a call to an undefined function, class or method. Running out of memory or time is performance, not fatal.",
+        "security-relevant": "A sign of an attack, a compromise or an exposure: PHP running from the uploads folder, eval'd or obfuscated code, SQL errors from injected input, failed nonce or login checks, or file access outside the site.",
+        "performance": "The request ran into a resource limit or was slow: memory exhausted, maximum execution time exceeded, slow or repeated database queries, or remote requests that time out."
+      }
+    },
+    "g04_urgency": {
+      "type": "score",
+      "instructions": "How soon should someone act on the log message in `groups.g04`?",
+      "criteria": [
+        "No action needed: harmless output, or a notice with no visible effect on visitors, data or security.",
+        "Routine maintenance: works today but should be fixed before the next PHP, WordPress or plugin update, or in the next cleanup.",
+        "Fix this week: a feature fails or is degraded for some requests, or pages are slow.",
+        "Fix now: the site or an important page is down, data may be lost or damaged, or the site may be under attack or exposed."
+      ]
+    }
+  }
+}

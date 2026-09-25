@@ -1,0 +1,105 @@
+wp-debuglog-triage 1.0.0
+File: examples/debug.log
+Entries: 422 in 18 groups (479 lines, 1 outside any entry)
+Time span: 2026-09-18 03:09:04 to 2026-09-25 23:38:01 UTC
+Jev: model fixture, 1 request, 12,954 input tokens (about $0.00054)
+Threshold 0.80: 13 triaged, 5 for review
+
+Triaged, most urgent first
+
+g18  now  fatal  plugin example-gallery  3 times
+     PHP Fatal error: Uncaught Error: Call to undefined function example_gallery_legacy_thumb() in wp-content/plugins/example-gallery/includes/render.php:88
+     Seen 2026-09-24 10:02:11 to 2026-09-25 22:40:05 UTC; source line 88
+     Urgency 2.97 of 3: now 0.97, this week 0.03. Kind: fatal 0.99, warning 0.01.
+
+g17  now  security-relevant  PHP file in the uploads folder (wp-content/uploads/2026/09/cache-3f9a.php)  6 times
+     PHP Warning: Undefined variable $o in wp-content/uploads/2026/09/cache-3f9a.php(2) : eval()'d code on line 1
+     Seen 2026-09-24 05:42:53 to 2026-09-25 20:09:45 UTC; source line 2
+     Urgency 2.95 of 3: now 0.95, this week 0.05. Kind: security-relevant 0.94, warning 0.06.
+
+g12  now  fatal  plugin example-importer (from the stack trace)  2 times
+     PHP Fatal error: Uncaught Error: Object of class WP_Error could not be converted to string in wp-includes/formatting.php:1098
+     Seen 2026-09-21 01:32:40 to 2026-09-23 01:33:09 UTC; source line 61
+     Urgency 2.88 of 3: now 0.88, this week 0.12. Kind: fatal 0.98, warning 0.02.
+
+g16  this week  performance  WordPress core  2 times
+     PHP Fatal error: Maximum execution time of 30 seconds exceeded in wp-includes/class-wpdb.php on line 2349
+     Seen 2026-09-23 01:36:44 to 2026-09-25 01:35:02 UTC; source line 2349
+     Urgency 2.06 of 3: this week 0.90, now 0.08, routine 0.02. Kind: performance 0.98, fatal 0.02.
+
+g11  this week  warning  plugin example-forms (guessed from a function name)  14 times
+     WordPress database error: Table 'example_db.wp_example_forms_entries' doesn't exist for query SELECT COUNT(*) FROM wp_example_forms_entries WHERE form_id = 3 made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, Example_Forms_Router->route
+     Seen 2026-09-20 01:16:47 to 2026-09-25 06:53:38 UTC
+     Urgency 2.05 of 3: this week 0.89, now 0.08, routine 0.03. Kind: warning 0.90, fatal 0.06, performance 0.04.
+
+g09  this week  warning  must-use plugin example-loader  30 times
+     PHP Warning: include(wp-content/mu-plugins/example-loader/missing.php): Failed to open stream: No such file or directory in wp-content/mu-plugins/example-loader.php on line 12
+     Seen 2026-09-19 13:04:47 to 2026-09-25 23:38:01 UTC; source line 12
+     Urgency 1.92 of 3: this week 0.88, routine 0.10, now 0.02. Kind: warning 0.97, fatal 0.03.
+
+g10  this week  warning  must-use plugin example-loader  30 times
+     PHP Warning: include(): Failed opening 'wp-content/mu-plugins/example-loader/missing.php' for inclusion (include_path='.:/usr/local/lib/php') in wp-content/mu-plugins/example-loader.php on line 12
+     Seen 2026-09-19 13:04:47 to 2026-09-25 23:38:01 UTC; source line 12
+     Urgency 1.91 of 3: this week 0.87, routine 0.11, now 0.02. Kind: warning 0.97, fatal 0.03.
+
+g14  this week  warning  theme example-theme (where output started)  9 times
+     PHP Warning: Cannot modify header information - headers already sent by (output started at wp-content/themes/example-theme/functions.php:1) in wp-includes/pluggable.php on line 1450
+     Seen 2026-09-22 00:17:26 to 2026-09-25 22:57:56 UTC; source line 1
+     Urgency 1.90 of 3: this week 0.86, routine 0.12, now 0.02. Kind: warning 0.93, performance 0.04, noise 0.03.
+
+g04  routine  deprecation  plugin example-forms  100 times
+     PHP Deprecated: Creation of dynamic property Example_Forms_Field::$label is deprecated in wp-content/plugins/example-forms/includes/class-field.php on line 41
+     Seen 2026-09-18 05:29:06 to 2026-09-25 23:33:17 UTC; source line 41
+     Urgency 0.96 of 3: routine 0.92, can wait 0.06, this week 0.02. Kind: deprecation 0.97, warning 0.02, noise 0.01.
+
+g01  routine  deprecation  theme example-theme  50 times
+     PHP Deprecated: strlen(): Passing null to parameter #1 ($string) of type string is deprecated in wp-content/themes/example-theme/inc/helpers.php on line 77
+     Seen 2026-09-18 03:09:04 to 2026-09-25 23:15:24 UTC; source line 77
+     Urgency 0.94 of 3: routine 0.90, can wait 0.08, this week 0.02. Kind: deprecation 0.95, warning 0.05.
+
+g08  routine  deprecation  WordPress core, reporting a call from code the log does not name  24 times
+     PHP Deprecated: Function get_page_by_title is deprecated since version 6.2.0! Use WP_Query instead. in wp-includes/functions.php on line 6085
+     Seen 2026-09-19 01:45:12 to 2026-09-25 19:26:25 UTC; source line 6085
+     Urgency 0.93 of 3: routine 0.93, can wait 0.07. Kind: deprecation 0.99, noise 0.01.
+
+g03  routine  warning  theme example-theme  38 times
+     PHP Warning: Undefined array key "example_ref" in wp-content/themes/example-theme/functions.php on line 215
+     Seen 2026-09-18 04:14:09 to 2026-09-25 22:02:33 UTC; source lines 212, 215
+     Urgency 0.92 of 3: routine 0.88, can wait 0.10, this week 0.02. Kind: warning 0.96, noise 0.04.
+
+g06  can wait  noise  plugin example-importer (guessed from the line prefix)  40 times
+     Log line without a PHP level: example-importer: imported batch 1 of 10 (250 rows)
+     Seen 2026-09-19 01:03:12 to 2026-09-25 01:30:12 UTC
+     Urgency 0.02 of 3: can wait 0.98, routine 0.02. Kind: noise 0.99, performance 0.01.
+
+For review, most urgent first (confidence below 0.80 or no answer)
+
+g15  now  fatal  theme example-theme  once
+     PHP Parse error: syntax error, unexpected token "}" in wp-content/themes/example-theme/inc/template-tags.php on line 58
+     Seen 2026-09-22 14:03:10 UTC; source line 58
+     Urgency 2.62 of 3: now 0.62, this week 0.38. Kind: fatal 0.99, warning 0.01.
+     Review: urgency confidence 0.49 (threshold 0.80).
+
+g07  now  performance  plugin example-importer  5 times
+     PHP Fatal error: Allowed memory size of 268435456 bytes exhausted (tried to allocate 20480 bytes) in wp-content/plugins/example-importer/includes/class-batch.php on line 97
+     Seen 2026-09-19 01:31:05 to 2026-09-23 01:32:05 UTC; source line 97
+     Urgency 2.58 of 3: now 0.58, this week 0.42. Kind: performance 0.95, fatal 0.05.
+     Review: urgency confidence 0.44 (threshold 0.80).
+
+g13  this week  performance  drop-in object-cache.php  8 times
+     PHP Warning: fsockopen(): Unable to connect to 127.0.0.1:6379 (Connection refused) in wp-content/object-cache.php on line 180
+     Seen 2026-09-21 03:12:03 to 2026-09-21 03:39:31 UTC; source line 180
+     Urgency 1.98 of 3: this week 0.90, routine 0.06, now 0.04. Kind: performance 0.58, warning 0.42.
+     Review: kind confidence 0.50 (threshold 0.80).
+
+g05  routine  warning  WordPress core, reporting code that uses the text domain example-seo  30 times
+     PHP Notice: Function _load_textdomain_just_in_time was called incorrectly. Translation loading for the example-seo domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the init action or later. Please see Debugging in WordPress for more information. (This message was added in version 6.7.0.) in wp-includes/functions.php on line 6121
+     Seen 2026-09-18 18:15:57 to 2026-09-25 21:27:50 UTC; source line 6121
+     Urgency 0.55 of 3: routine 0.55, can wait 0.45. Kind: warning 0.55, noise 0.25, deprecation 0.20.
+     Review: kind confidence 0.46, urgency confidence 0.40 (threshold 0.80).
+
+g02  can wait  noise  wp-config.php  30 times
+     PHP Warning: Constant WP_DEBUG already defined in wp-config.php on line 96
+     Seen 2026-09-18 03:49:24 to 2026-09-25 20:19:53 UTC; source line 96
+     Urgency 0.10 of 3: can wait 0.90, routine 0.10. Kind: noise 0.62, warning 0.38.
+     Review: kind confidence 0.54 (threshold 0.80).

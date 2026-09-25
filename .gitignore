@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings never leave the machine
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor folders
+.vscode/
+.idea/
+
+# The synthetic example log and the test logs belong in the repository
+!examples/*.log
+!test/fixtures/*.log

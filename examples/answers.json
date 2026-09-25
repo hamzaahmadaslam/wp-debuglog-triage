@@ -1,0 +1,23 @@
+{
+  "note": "Hand-written fixture answers for the synthetic examples/debug.log. They stand in for Jev in the example and the tests; they are not output from a live call. Each entry matches a group by a piece of its message and gives the probabilities for the kind and for each urgency level (0 can wait, 1 routine, 2 this week, 3 now).",
+  "answers": [
+    { "match": "Creation of dynamic property", "kind": { "deprecation": 0.97, "warning": 0.02, "noise": 0.01 }, "urgency": { "0": 0.06, "1": 0.92, "2": 0.02 } },
+    { "match": "strlen(): Passing null", "kind": { "deprecation": 0.95, "warning": 0.05 }, "urgency": { "0": 0.08, "1": 0.9, "2": 0.02 } },
+    { "match": "_load_textdomain_just_in_time", "kind": { "warning": 0.55, "noise": 0.25, "deprecation": 0.2 }, "urgency": { "0": 0.45, "1": 0.55 } },
+    { "match": "get_page_by_title", "kind": { "deprecation": 0.99, "noise": 0.01 }, "urgency": { "0": 0.07, "1": 0.93 } },
+    { "match": "Undefined array key \"example_ref\"", "kind": { "warning": 0.96, "noise": 0.04 }, "urgency": { "0": 0.1, "1": 0.88, "2": 0.02 } },
+    { "match": "headers already sent", "kind": { "warning": 0.93, "performance": 0.04, "noise": 0.03 }, "urgency": { "1": 0.12, "2": 0.86, "3": 0.02 } },
+    { "match": "Constant WP_DEBUG already defined", "kind": { "noise": 0.62, "warning": 0.38 }, "urgency": { "0": 0.9, "1": 0.1 } },
+    { "match": "Failed to open stream: No such file", "kind": { "warning": 0.97, "fatal": 0.03 }, "urgency": { "1": 0.1, "2": 0.88, "3": 0.02 } },
+    { "match": "Failed opening", "kind": { "warning": 0.97, "fatal": 0.03 }, "urgency": { "1": 0.11, "2": 0.87, "3": 0.02 } },
+    { "match": "fsockopen()", "kind": { "performance": 0.58, "warning": 0.42 }, "urgency": { "1": 0.06, "2": 0.9, "3": 0.04 } },
+    { "match": "doesn't exist for query", "kind": { "warning": 0.9, "fatal": 0.06, "performance": 0.04 }, "urgency": { "1": 0.03, "2": 0.89, "3": 0.08 } },
+    { "match": "imported batch", "kind": { "noise": 0.99, "performance": 0.01 }, "urgency": { "0": 0.98, "1": 0.02 } },
+    { "match": "Allowed memory size", "kind": { "performance": 0.95, "fatal": 0.05 }, "urgency": { "2": 0.42, "3": 0.58 } },
+    { "match": "Maximum execution time", "kind": { "performance": 0.98, "fatal": 0.02 }, "urgency": { "1": 0.02, "2": 0.9, "3": 0.08 } },
+    { "match": "example_gallery_legacy_thumb", "kind": { "fatal": 0.99, "warning": 0.01 }, "urgency": { "2": 0.03, "3": 0.97 } },
+    { "match": "WP_Error could not be converted", "kind": { "fatal": 0.98, "warning": 0.02 }, "urgency": { "2": 0.12, "3": 0.88 } },
+    { "match": "syntax error", "kind": { "fatal": 0.99, "warning": 0.01 }, "urgency": { "2": 0.38, "3": 0.62 } },
+    { "match": "eval()'d code", "kind": { "security-relevant": 0.94, "warning": 0.06 }, "urgency": { "2": 0.05, "3": 0.95 } }
+  ]
+}

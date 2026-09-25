@@ -1,0 +1,110 @@
+wp-debuglog-triage 1.0.0 (dry run: nothing was sent)
+File: examples/debug.log
+Entries: 422 in 18 groups (479 lines, 1 outside any entry)
+Time span: 2026-09-18 03:09:04 to 2026-09-25 23:38:01 UTC
+
+Would send 1 request to https://api.typesafe.ai/v1/systemone with model jev-latest:
+  request 1: 18 groups, about 12,954 input tokens
+Estimated total: about 12,954 input tokens, about $0.00054 at $0.042 per million input tokens
+
+Questions for each group (shown for g01; every group gets the same two under its own key):
+
+g01_kind (choice): Which kind best describes the log message in `groups.g01`?
+  noise: Expected or harmless output with no effect on visitors, data or security, such as debug or progress lines a plugin writes on purpose.
+  deprecation: Code uses a PHP or WordPress function, argument, hook or behaviour that is marked deprecated. It still works today but will break in a later version.
+  warning: PHP or WordPress hit a problem and carried on: a missing array key, variable or property, a null or wrong-type value, or a failed file, database or remote request.
+  fatal: The request stopped on a code error: an uncaught error or exception, a parse error, or a call to an undefined function, class or method. Running out of memory or time is performance, not fatal.
+  security-relevant: A sign of an attack, a compromise or an exposure: PHP running from the uploads folder, eval'd or obfuscated code, SQL errors from injected input, failed nonce or login checks, or file access outside the site.
+  performance: The request ran into a resource limit or was slow: memory exhausted, maximum execution time exceeded, slow or repeated database queries, or remote requests that time out.
+
+g01_urgency (score): How soon should someone act on the log message in `groups.g01`?
+  0 can wait: No action needed: harmless output, or a notice with no visible effect on visitors, data or security.
+  1 routine: Routine maintenance: works today but should be fixed before the next PHP, WordPress or plugin update, or in the next cleanup.
+  2 this week: Fix this week: a feature fails or is degraded for some requests, or pages are slow.
+  3 now: Fix now: the site or an important page is down, data may be lost or damaged, or the site may be under attack or exposed.
+
+Groups, most frequent first, with the state sent for each (--dry-run --json prints the exact request bodies):
+
+g04  PHP Deprecated  hundreds of times  plugin example-forms
+     Creation of dynamic property Example_Forms_Field::$label is deprecated in wp-content/plugins/example-forms/includes/class-field.php on line 41
+     seen in the last 24 hours of the log: yes
+
+g01  PHP Deprecated  dozens of times  theme example-theme
+     strlen(): Passing null to parameter #1 ($string) of type string is deprecated in wp-content/themes/example-theme/inc/helpers.php on line 77
+     seen in the last 24 hours of the log: yes
+
+g06  Log line without a PHP level  dozens of times  plugin example-importer (guessed from the line prefix)
+     example-importer: imported batch 1 of 10 (250 rows)
+     seen in the last 24 hours of the log: yes
+
+g03  PHP Warning  dozens of times  theme example-theme
+     Undefined array key "example_ref" in wp-content/themes/example-theme/functions.php on line 215
+     seen in the last 24 hours of the log: yes
+
+g02  PHP Warning  dozens of times  wp-config.php
+     Constant WP_DEBUG already defined in wp-config.php on line 96
+     seen in the last 24 hours of the log: yes
+
+g05  PHP Notice  dozens of times  WordPress core, reporting code that uses the text domain example-seo
+     Function _load_textdomain_just_in_time was called incorrectly. Translation loading for the example-seo domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the init action or later. Please see Debugging in WordPress for more information. (This message was added in version 6.7.0.) in wp-includes/functions.php on line 6121
+     seen in the last 24 hours of the log: yes
+
+g09  PHP Warning  dozens of times  must-use plugin example-loader
+     include(wp-content/mu-plugins/example-loader/missing.php): Failed to open stream: No such file or directory in wp-content/mu-plugins/example-loader.php on line 12
+     seen in the last 24 hours of the log: yes
+
+g10  PHP Warning  dozens of times  must-use plugin example-loader
+     include(): Failed opening 'wp-content/mu-plugins/example-loader/missing.php' for inclusion (include_path='.:/usr/local/lib/php') in wp-content/mu-plugins/example-loader.php on line 12
+     seen in the last 24 hours of the log: yes
+
+g08  PHP Deprecated  dozens of times  WordPress core, reporting a call from code the log does not name
+     Function get_page_by_title is deprecated since version 6.2.0! Use WP_Query instead. in wp-includes/functions.php on line 6085
+     seen in the last 24 hours of the log: yes
+
+g11  WordPress database error  dozens of times  plugin example-forms (guessed from a function name)
+     Table 'example_db.wp_example_forms_entries' doesn't exist for query SELECT COUNT(*) FROM wp_example_forms_entries WHERE form_id = 3 made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, Example_Forms_Router->route
+     seen in the last 24 hours of the log: yes
+
+g14  PHP Warning  a few times  theme example-theme (where output started)
+     Cannot modify header information - headers already sent by (output started at wp-content/themes/example-theme/functions.php:1) in wp-includes/pluggable.php on line 1450
+     seen in the last 24 hours of the log: yes
+
+g13  PHP Warning  a few times  drop-in object-cache.php
+     fsockopen(): Unable to connect to 127.0.0.1:6379 (Connection refused) in wp-content/object-cache.php on line 180
+     seen in the last 24 hours of the log: no
+
+g17  PHP Warning  a few times  PHP file in the uploads folder (wp-content/uploads/2026/09/cache-3f9a.php)
+     Undefined variable $o in wp-content/uploads/2026/09/cache-3f9a.php(2) : eval()'d code on line 1
+     seen in the last 24 hours of the log: yes
+
+g07  PHP Fatal error  a few times  plugin example-importer
+     Allowed memory size of 268435456 bytes exhausted (tried to allocate 20480 bytes) in wp-content/plugins/example-importer/includes/class-batch.php on line 97
+     seen in the last 24 hours of the log: no
+
+g18  PHP Fatal error  a few times  plugin example-gallery
+     Uncaught Error: Call to undefined function example_gallery_legacy_thumb() in wp-content/plugins/example-gallery/includes/render.php:88
+       wp-includes/shortcodes.php(434): example_gallery_shortcode(Array, '<str>', '<str>')
+       [internal function]: do_shortcode_tag(Array)
+       wp-includes/class-wp-hook.php(324): do_shortcode('<str>')
+       wp-includes/plugin.php(205): WP_Hook->apply_filters('<str>', Array)
+       wp-includes/post-template.php(256): apply_filters('<str>', '<str>')
+       wp-content/themes/example-theme/single.php(22): the_content()
+     seen in the last 24 hours of the log: yes
+
+g12  PHP Fatal error  a few times  plugin example-importer (from the stack trace)
+     Uncaught Error: Object of class WP_Error could not be converted to string in wp-includes/formatting.php:1098
+       wp-includes/formatting.php(4717): _wp_specialchars(Object(WP_Error), 3)
+       wp-content/plugins/example-importer/includes/class-report.php(61): esc_html(Object(WP_Error))
+       wp-content/plugins/example-importer/includes/class-batch.php(143): Example_Importer_Report->row(Array)
+       wp-includes/class-wp-hook.php(324): Example_Importer_Batch->run('<str>')
+       wp-includes/class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+       wp-includes/plugin.php(565): WP_Hook->do_action(Array)
+     seen in the last 24 hours of the log: no
+
+g16  PHP Fatal error  a few times  WordPress core
+     Maximum execution time of 30 seconds exceeded in wp-includes/class-wpdb.php on line 2349
+     seen in the last 24 hours of the log: yes
+
+g15  PHP Parse error  once  theme example-theme
+     syntax error, unexpected token "}" in wp-content/themes/example-theme/inc/template-tags.php on line 58
+     seen in the last 24 hours of the log: no

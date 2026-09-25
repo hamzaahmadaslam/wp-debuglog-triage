@@ -1,0 +1,12 @@
+Synthetic test log for wp-debuglog-triage. Every path, name and value in it is invented.
+[25-Sep-2026 08:00:00 UTC] PHP Deprecated:  Creation of dynamic property Demo_Widget::$title is deprecated in /var/www/site/wp-content/plugins/demo-widgets/src/class-widget.php on line 30
+[25-Sep-2026 08:05:00 UTC] PHP Deprecated:  Creation of dynamic property Demo_Widget::$title is deprecated in /var/www/site/wp-content/plugins/demo-widgets/src/class-widget.php on line 31
+[25-Sep-2026 09:00:00 UTC] PHP Warning:  Undefined array key "demo_mode" in /var/www/site/wp-content/themes/demo-theme/functions.php on line 12
+[25-Sep-2026 09:30:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function demo_widgets_render() in /var/www/site/wp-content/themes/demo-theme/sidebar.php:7
+Stack trace:
+#0 /var/www/site/wp-includes/template.php(812): require_once()
+#1 /var/www/site/wp-includes/template.php(745): load_template('/var/www/site/w...', true, Array)
+#2 {main}
+  thrown in /var/www/site/wp-content/themes/demo-theme/sidebar.php on line 7
+[25-Sep-2026 10:00:00 UTC] WordPress database error Duplicate entry 'demo-42' for key 'slug' for query INSERT INTO wp_demo_items (slug, title) VALUES ('demo-42', 'Demo title') made by do_action('init'), WP_Hook->do_action, Demo_Widgets_Store->save
+[26-Sep-2026 07:59:59 UTC] PHP Deprecated:  Creation of dynamic property Demo_Widget::$title is deprecated in /var/www/site/wp-content/plugins/demo-widgets/src/class-widget.php on line 30

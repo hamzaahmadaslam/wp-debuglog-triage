@@ -1,0 +1,949 @@
+{
+  "tool": "wp-debuglog-triage",
+  "version": "1.0.0",
+  "file": "examples/debug.log",
+  "entries": 422,
+  "lines": 479,
+  "skipped_lines": 1,
+  "ungrouped_entries": 0,
+  "first_seen": "2026-09-18T03:09:04Z",
+  "last_seen": "2026-09-25T23:38:01Z",
+  "model": "fixture",
+  "requests": 1,
+  "usage": {
+    "input_tokens": 12954,
+    "output_tokens": 0
+  },
+  "threshold": 0.8,
+  "groups_total": 18,
+  "triaged": 13,
+  "review": 5,
+  "groups": [
+    {
+      "id": "g18",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "now",
+        "level": 3,
+        "score": 2.97,
+        "confidence": 0.96,
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.03,
+          "3": 0.97
+        }
+      },
+      "kind": {
+        "choice": "fatal",
+        "confidence": 0.99,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.01,
+          "fatal": 0.99,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Fatal error",
+      "log_level": "fatal",
+      "count": 3,
+      "first_seen": "2026-09-24T10:02:11Z",
+      "last_seen": "2026-09-25T22:40:05Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-gallery",
+        "file": "wp-content/plugins/example-gallery/includes/render.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "plugin example-gallery"
+      },
+      "source_lines": [
+        88
+      ],
+      "message": "Uncaught Error: Call to undefined function example_gallery_legacy_thumb() in wp-content/plugins/example-gallery/includes/render.php:88",
+      "stack_trace": [
+        "wp-includes/shortcodes.php(434): example_gallery_shortcode(Array, '<str>', '<str>')",
+        "[internal function]: do_shortcode_tag(Array)",
+        "wp-includes/class-wp-hook.php(324): do_shortcode('<str>')",
+        "wp-includes/plugin.php(205): WP_Hook->apply_filters('<str>', Array)",
+        "wp-includes/post-template.php(256): apply_filters('<str>', '<str>')",
+        "wp-content/themes/example-theme/single.php(22): the_content()",
+        "wp-includes/template-loader.php(106): include('<str>')",
+        "wp-blog-header.php(19): require_once('<str>')"
+      ],
+      "stack_depth": 10,
+      "first_log_line": 334,
+      "template": "Uncaught Error: Call to undefined function example_gallery_legacy_thumb() in wp-content/plugins/example-gallery/includes/render.php:<n>"
+    },
+    {
+      "id": "g17",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "now",
+        "level": 3,
+        "score": 2.95,
+        "confidence": 0.93,
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.05,
+          "3": 0.95
+        }
+      },
+      "kind": {
+        "choice": "security-relevant",
+        "confidence": 0.93,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.06,
+          "fatal": 0,
+          "security-relevant": 0.94,
+          "performance": 0
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 6,
+      "first_seen": "2026-09-24T05:42:53Z",
+      "last_seen": "2026-09-25T20:09:45Z",
+      "source": {
+        "type": "uploads",
+        "slug": null,
+        "file": "wp-content/uploads/2026/09/cache-3f9a.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "PHP file in the uploads folder (wp-content/uploads/2026/09/cache-3f9a.php)"
+      },
+      "source_lines": [
+        2
+      ],
+      "message": "Undefined variable $o in wp-content/uploads/2026/09/cache-3f9a.php(2) : eval()'d code on line 1",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 326,
+      "template": "Undefined variable $o in wp-content/uploads/<n>/<n>/cache-3f9a.php(<n>) : eval()'d code on line <n>"
+    },
+    {
+      "id": "g12",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "now",
+        "level": 3,
+        "score": 2.88,
+        "confidence": 0.84,
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.12,
+          "3": 0.88
+        }
+      },
+      "kind": {
+        "choice": "fatal",
+        "confidence": 0.98,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.02,
+          "fatal": 0.98,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Fatal error",
+      "log_level": "fatal",
+      "count": 2,
+      "first_seen": "2026-09-21T01:32:40Z",
+      "last_seen": "2026-09-23T01:33:09Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-importer",
+        "file": "wp-content/plugins/example-importer/includes/class-report.php",
+        "via": "stack trace",
+        "text_domain": null,
+        "description": "plugin example-importer (from the stack trace)"
+      },
+      "source_lines": [
+        61
+      ],
+      "message": "Uncaught Error: Object of class WP_Error could not be converted to string in wp-includes/formatting.php:1098",
+      "stack_trace": [
+        "wp-includes/formatting.php(4717): _wp_specialchars(Object(WP_Error), 3)",
+        "wp-content/plugins/example-importer/includes/class-report.php(61): esc_html(Object(WP_Error))",
+        "wp-content/plugins/example-importer/includes/class-batch.php(143): Example_Importer_Report->row(Array)",
+        "wp-includes/class-wp-hook.php(324): Example_Importer_Batch->run('<str>')",
+        "wp-includes/class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)",
+        "wp-includes/plugin.php(565): WP_Hook->do_action(Array)",
+        "wp-cron.php(191): do_action_ref_array('<str>', Array)",
+        "{main}"
+      ],
+      "stack_depth": 8,
+      "first_log_line": 134,
+      "template": "Uncaught Error: Object of class WP_Error could not be converted to string in wp-includes/formatting.php:<n>"
+    },
+    {
+      "id": "g15",
+      "decision": "review",
+      "review_reasons": [
+        "urgency confidence 0.49"
+      ],
+      "urgency": {
+        "label": "now",
+        "level": 3,
+        "score": 2.62,
+        "confidence": 0.49,
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.38,
+          "3": 0.62
+        }
+      },
+      "kind": {
+        "choice": "fatal",
+        "confidence": 0.99,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.01,
+          "fatal": 0.99,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Parse error",
+      "log_level": "parse",
+      "count": 1,
+      "first_seen": "2026-09-22T14:03:10Z",
+      "last_seen": "2026-09-22T14:03:10Z",
+      "source": {
+        "type": "theme",
+        "slug": "example-theme",
+        "file": "wp-content/themes/example-theme/inc/template-tags.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "theme example-theme"
+      },
+      "source_lines": [
+        58
+      ],
+      "message": "syntax error, unexpected token \"}\" in wp-content/themes/example-theme/inc/template-tags.php on line 58",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 214,
+      "template": "syntax error, unexpected token \"<str>\" in wp-content/themes/example-theme/inc/template-tags.php on line <n>"
+    },
+    {
+      "id": "g07",
+      "decision": "review",
+      "review_reasons": [
+        "urgency confidence 0.44"
+      ],
+      "urgency": {
+        "label": "now",
+        "level": 3,
+        "score": 2.58,
+        "confidence": 0.44,
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.42,
+          "3": 0.58
+        }
+      },
+      "kind": {
+        "choice": "performance",
+        "confidence": 0.94,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0,
+          "fatal": 0.05,
+          "security-relevant": 0,
+          "performance": 0.95
+        }
+      },
+      "label": "PHP Fatal error",
+      "log_level": "fatal",
+      "count": 5,
+      "first_seen": "2026-09-19T01:31:05Z",
+      "last_seen": "2026-09-23T01:32:05Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-importer",
+        "file": "wp-content/plugins/example-importer/includes/class-batch.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "plugin example-importer"
+      },
+      "source_lines": [
+        97
+      ],
+      "message": "Allowed memory size of 268435456 bytes exhausted (tried to allocate 20480 bytes) in wp-content/plugins/example-importer/includes/class-batch.php on line 97",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 37,
+      "template": "Allowed memory size of <n> bytes exhausted (tried to allocate <n> bytes) in wp-content/plugins/example-importer/includes/class-batch.php on line <n>"
+    },
+    {
+      "id": "g16",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 2.06,
+        "confidence": 0.87,
+        "probabilities": {
+          "0": 0,
+          "1": 0.02,
+          "2": 0.9,
+          "3": 0.08
+        }
+      },
+      "kind": {
+        "choice": "performance",
+        "confidence": 0.98,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0,
+          "fatal": 0.02,
+          "security-relevant": 0,
+          "performance": 0.98
+        }
+      },
+      "label": "PHP Fatal error",
+      "log_level": "fatal",
+      "count": 2,
+      "first_seen": "2026-09-23T01:36:44Z",
+      "last_seen": "2026-09-25T01:35:02Z",
+      "source": {
+        "type": "core",
+        "slug": null,
+        "file": "wp-includes/class-wpdb.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "WordPress core"
+      },
+      "source_lines": [
+        2349
+      ],
+      "message": "Maximum execution time of 30 seconds exceeded in wp-includes/class-wpdb.php on line 2349",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 265,
+      "template": "Maximum execution time of <n> seconds exceeded in wp-includes/class-wpdb.php on line <n>"
+    },
+    {
+      "id": "g11",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 2.05,
+        "confidence": 0.85,
+        "probabilities": {
+          "0": 0,
+          "1": 0.03,
+          "2": 0.89,
+          "3": 0.08
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.88,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.9,
+          "fatal": 0.06,
+          "security-relevant": 0,
+          "performance": 0.04
+        }
+      },
+      "label": "WordPress database error",
+      "log_level": "database",
+      "count": 14,
+      "first_seen": "2026-09-20T01:16:47Z",
+      "last_seen": "2026-09-25T06:53:38Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-forms",
+        "file": null,
+        "via": "function name",
+        "text_domain": null,
+        "description": "plugin example-forms (guessed from a function name)"
+      },
+      "source_lines": [],
+      "message": "Table 'example_db.wp_example_forms_entries' doesn't exist for query SELECT COUNT(*) FROM wp_example_forms_entries WHERE form_id = 3 made by require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, Example_Forms_Router->route",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 75,
+      "template": "Table 'example_db.wp_example_forms_entries' doesn't exist for query SELECT COUNT(*) FROM wp_example_forms_entries WHERE form_id = <n>"
+    },
+    {
+      "id": "g13",
+      "decision": "review",
+      "review_reasons": [
+        "kind confidence 0.50"
+      ],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 1.98,
+        "confidence": 0.87,
+        "probabilities": {
+          "0": 0,
+          "1": 0.06,
+          "2": 0.9,
+          "3": 0.04
+        }
+      },
+      "kind": {
+        "choice": "performance",
+        "confidence": 0.5,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.42,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0.58
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 8,
+      "first_seen": "2026-09-21T03:12:03Z",
+      "last_seen": "2026-09-21T03:39:31Z",
+      "source": {
+        "type": "drop-in",
+        "slug": "object-cache.php",
+        "file": "wp-content/object-cache.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "drop-in object-cache.php"
+      },
+      "source_lines": [
+        180
+      ],
+      "message": "fsockopen(): Unable to connect to 127.0.0.1:6379 (Connection refused) in wp-content/object-cache.php on line 180",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 147,
+      "template": "fsockopen(): Unable to connect to <n>:<n> (Connection refused) in wp-content/object-cache.php on line <n>"
+    },
+    {
+      "id": "g09",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 1.92,
+        "confidence": 0.84,
+        "probabilities": {
+          "0": 0,
+          "1": 0.1,
+          "2": 0.88,
+          "3": 0.02
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.96,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.97,
+          "fatal": 0.03,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 30,
+      "first_seen": "2026-09-19T13:04:47Z",
+      "last_seen": "2026-09-25T23:38:01Z",
+      "source": {
+        "type": "mu-plugin",
+        "slug": "example-loader",
+        "file": "wp-content/mu-plugins/example-loader.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "must-use plugin example-loader"
+      },
+      "source_lines": [
+        12
+      ],
+      "message": "include(wp-content/mu-plugins/example-loader/missing.php): Failed to open stream: No such file or directory in wp-content/mu-plugins/example-loader.php on line 12",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 56,
+      "template": "include(wp-content/mu-plugins/example-loader/missing.php): Failed to open stream: No such file or directory in wp-content/mu-plugins/example-loader.php on line <n>"
+    },
+    {
+      "id": "g10",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 1.91,
+        "confidence": 0.83,
+        "probabilities": {
+          "0": 0,
+          "1": 0.11,
+          "2": 0.87,
+          "3": 0.02
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.96,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0,
+          "warning": 0.97,
+          "fatal": 0.03,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 30,
+      "first_seen": "2026-09-19T13:04:47Z",
+      "last_seen": "2026-09-25T23:38:01Z",
+      "source": {
+        "type": "mu-plugin",
+        "slug": "example-loader",
+        "file": "wp-content/mu-plugins/example-loader.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "must-use plugin example-loader"
+      },
+      "source_lines": [
+        12
+      ],
+      "message": "include(): Failed opening 'wp-content/mu-plugins/example-loader/missing.php' for inclusion (include_path='.:/usr/local/lib/php') in wp-content/mu-plugins/example-loader.php on line 12",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 57,
+      "template": "include(): Failed opening 'wp-content/mu-plugins/example-loader/missing.php' for inclusion (include_path='.:/usr/local/lib/php') in wp-content/mu-plugins/example-loader.php on line <n>"
+    },
+    {
+      "id": "g14",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "this week",
+        "level": 2,
+        "score": 1.9,
+        "confidence": 0.81,
+        "probabilities": {
+          "0": 0,
+          "1": 0.12,
+          "2": 0.86,
+          "3": 0.02
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.92,
+        "probabilities": {
+          "noise": 0.03,
+          "deprecation": 0,
+          "warning": 0.93,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0.04
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 9,
+      "first_seen": "2026-09-22T00:17:26Z",
+      "last_seen": "2026-09-25T22:57:56Z",
+      "source": {
+        "type": "theme",
+        "slug": "example-theme",
+        "file": "wp-content/themes/example-theme/functions.php",
+        "via": "output started at",
+        "text_domain": null,
+        "description": "theme example-theme (where output started)"
+      },
+      "source_lines": [
+        1
+      ],
+      "message": "Cannot modify header information - headers already sent by (output started at wp-content/themes/example-theme/functions.php:1) in wp-includes/pluggable.php on line 1450",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 194,
+      "template": "Cannot modify header information - headers already sent by (output started at wp-content/themes/example-theme/functions.php:<n>) in wp-includes/pluggable.php on line <n>"
+    },
+    {
+      "id": "g04",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "routine",
+        "level": 1,
+        "score": 0.96,
+        "confidence": 0.89,
+        "probabilities": {
+          "0": 0.06,
+          "1": 0.92,
+          "2": 0.02,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "deprecation",
+        "confidence": 0.96,
+        "probabilities": {
+          "noise": 0.01,
+          "deprecation": 0.97,
+          "warning": 0.02,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Deprecated",
+      "log_level": "deprecated",
+      "count": 100,
+      "first_seen": "2026-09-18T05:29:06Z",
+      "last_seen": "2026-09-25T23:33:17Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-forms",
+        "file": "wp-content/plugins/example-forms/includes/class-field.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "plugin example-forms"
+      },
+      "source_lines": [
+        41
+      ],
+      "message": "Creation of dynamic property Example_Forms_Field::$label is deprecated in wp-content/plugins/example-forms/includes/class-field.php on line 41",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 6,
+      "template": "Creation of dynamic property Example_Forms_Field::$label is deprecated in wp-content/plugins/example-forms/includes/class-field.php on line <n>"
+    },
+    {
+      "id": "g01",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "routine",
+        "level": 1,
+        "score": 0.94,
+        "confidence": 0.87,
+        "probabilities": {
+          "0": 0.08,
+          "1": 0.9,
+          "2": 0.02,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "deprecation",
+        "confidence": 0.94,
+        "probabilities": {
+          "noise": 0,
+          "deprecation": 0.95,
+          "warning": 0.05,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Deprecated",
+      "log_level": "deprecated",
+      "count": 50,
+      "first_seen": "2026-09-18T03:09:04Z",
+      "last_seen": "2026-09-25T23:15:24Z",
+      "source": {
+        "type": "theme",
+        "slug": "example-theme",
+        "file": "wp-content/themes/example-theme/inc/helpers.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "theme example-theme"
+      },
+      "source_lines": [
+        77
+      ],
+      "message": "strlen(): Passing null to parameter #1 ($string) of type string is deprecated in wp-content/themes/example-theme/inc/helpers.php on line 77",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 2,
+      "template": "strlen(): Passing null to parameter #<n> ($string) of type string is deprecated in wp-content/themes/example-theme/inc/helpers.php on line <n>"
+    },
+    {
+      "id": "g08",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "routine",
+        "level": 1,
+        "score": 0.93,
+        "confidence": 0.91,
+        "probabilities": {
+          "0": 0.07,
+          "1": 0.93,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "deprecation",
+        "confidence": 0.99,
+        "probabilities": {
+          "noise": 0.01,
+          "deprecation": 0.99,
+          "warning": 0,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Deprecated",
+      "log_level": "deprecated",
+      "count": 24,
+      "first_seen": "2026-09-19T01:45:12Z",
+      "last_seen": "2026-09-25T19:26:25Z",
+      "source": {
+        "type": "core",
+        "slug": null,
+        "file": "wp-includes/functions.php",
+        "via": "core notice",
+        "text_domain": null,
+        "description": "WordPress core, reporting a call from code the log does not name"
+      },
+      "source_lines": [
+        6085
+      ],
+      "message": "Function get_page_by_title is deprecated since version 6.2.0! Use WP_Query instead. in wp-includes/functions.php on line 6085",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 40,
+      "template": "Function get_page_by_title is deprecated since version <n>! Use WP_Query instead. in wp-includes/functions.php on line <n>"
+    },
+    {
+      "id": "g03",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "routine",
+        "level": 1,
+        "score": 0.92,
+        "confidence": 0.84,
+        "probabilities": {
+          "0": 0.1,
+          "1": 0.88,
+          "2": 0.02,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.95,
+        "probabilities": {
+          "noise": 0.04,
+          "deprecation": 0,
+          "warning": 0.96,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 38,
+      "first_seen": "2026-09-18T04:14:09Z",
+      "last_seen": "2026-09-25T22:02:33Z",
+      "source": {
+        "type": "theme",
+        "slug": "example-theme",
+        "file": "wp-content/themes/example-theme/functions.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "theme example-theme"
+      },
+      "source_lines": [
+        212,
+        215
+      ],
+      "message": "Undefined array key \"example_ref\" in wp-content/themes/example-theme/functions.php on line 215",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 4,
+      "template": "Undefined array key \"example_ref\" in wp-content/themes/example-theme/functions.php on line <n>"
+    },
+    {
+      "id": "g05",
+      "decision": "review",
+      "review_reasons": [
+        "kind confidence 0.46",
+        "urgency confidence 0.40"
+      ],
+      "urgency": {
+        "label": "routine",
+        "level": 1,
+        "score": 0.55,
+        "confidence": 0.4,
+        "probabilities": {
+          "0": 0.45,
+          "1": 0.55,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "warning",
+        "confidence": 0.46,
+        "probabilities": {
+          "noise": 0.25,
+          "deprecation": 0.2,
+          "warning": 0.55,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Notice",
+      "log_level": "notice",
+      "count": 30,
+      "first_seen": "2026-09-18T18:15:57Z",
+      "last_seen": "2026-09-25T21:27:50Z",
+      "source": {
+        "type": "core",
+        "slug": null,
+        "file": "wp-includes/functions.php",
+        "via": "core notice",
+        "text_domain": "example-seo",
+        "description": "WordPress core, reporting code that uses the text domain example-seo"
+      },
+      "source_lines": [
+        6121
+      ],
+      "message": "Function _load_textdomain_just_in_time was called incorrectly. Translation loading for the example-seo domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the init action or later. Please see Debugging in WordPress for more information. (This message was added in version 6.7.0.) in wp-includes/functions.php on line 6121",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 19,
+      "template": "Function _load_textdomain_just_in_time was called incorrectly. Translation loading for the example-seo domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the init action or later. Please see Debugging in WordPress for more information. (This message was added in version <n>.) in wp-includes/functions.php on line <n>"
+    },
+    {
+      "id": "g02",
+      "decision": "review",
+      "review_reasons": [
+        "kind confidence 0.54"
+      ],
+      "urgency": {
+        "label": "can wait",
+        "level": 0,
+        "score": 0.1,
+        "confidence": 0.87,
+        "probabilities": {
+          "0": 0.9,
+          "1": 0.1,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "noise",
+        "confidence": 0.54,
+        "probabilities": {
+          "noise": 0.62,
+          "deprecation": 0,
+          "warning": 0.38,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0
+        }
+      },
+      "label": "PHP Warning",
+      "log_level": "warning",
+      "count": 30,
+      "first_seen": "2026-09-18T03:49:24Z",
+      "last_seen": "2026-09-25T20:19:53Z",
+      "source": {
+        "type": "config",
+        "slug": null,
+        "file": "wp-config.php",
+        "via": "path",
+        "text_domain": null,
+        "description": "wp-config.php"
+      },
+      "source_lines": [
+        96
+      ],
+      "message": "Constant WP_DEBUG already defined in wp-config.php on line 96",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 3,
+      "template": "Constant WP_DEBUG already defined in wp-config.php on line <n>"
+    },
+    {
+      "id": "g06",
+      "decision": "triaged",
+      "review_reasons": [],
+      "urgency": {
+        "label": "can wait",
+        "level": 0,
+        "score": 0.02,
+        "confidence": 0.97,
+        "probabilities": {
+          "0": 0.98,
+          "1": 0.02,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "kind": {
+        "choice": "noise",
+        "confidence": 0.99,
+        "probabilities": {
+          "noise": 0.99,
+          "deprecation": 0,
+          "warning": 0,
+          "fatal": 0,
+          "security-relevant": 0,
+          "performance": 0.01
+        }
+      },
+      "label": "Log line without a PHP level",
+      "log_level": "log",
+      "count": 40,
+      "first_seen": "2026-09-19T01:03:12Z",
+      "last_seen": "2026-09-25T01:30:12Z",
+      "source": {
+        "type": "plugin",
+        "slug": "example-importer",
+        "file": null,
+        "via": "line prefix",
+        "text_domain": null,
+        "description": "plugin example-importer (guessed from the line prefix)"
+      },
+      "source_lines": [],
+      "message": "example-importer: imported batch 1 of 10 (250 rows)",
+      "stack_trace": [],
+      "stack_depth": 0,
+      "first_log_line": 27,
+      "template": "example-importer: imported batch <n> of <n> (<n> rows)"
+    }
+  ]
+}
