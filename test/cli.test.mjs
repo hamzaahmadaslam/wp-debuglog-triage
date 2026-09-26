@@ -5,6 +5,7 @@ import { Readable } from "node:stream";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { OUTPUTS, exampleFetch, exampleOutput } from "../examples/fixture.mjs";
+import * as reportExports from "../src/report.mjs";
 import { KEY_ENV, runCli } from "./helpers/run.mjs";
 
 // The example is run by its relative path so the output matches the files in examples/.
@@ -16,7 +17,7 @@ test("--dry-run prints the questions and a token estimate and sends nothing, eve
   assert.equal(text.code, 0);
   assert.match(text.out, /\(dry run: nothing was sent\)/);
   assert.match(text.out, /Would send 1 request to https:\/\/api\.typesafe\.ai\/v1\/systemone with model jev-latest/);
-  assert.match(text.out, /Estimated total: about [\d,]+ input tokens, about \$0\.000\d+ at \$0\.042 per million input tokens/);
+  assert.match(text.out, /^Estimated total: about [\d,]+ input tokens$/m);
   assert.match(text.out, /g01_kind \(choice\): Which kind best describes the log message in `groups\.g01`\?/);
   assert.match(text.out, /g01_urgency \(score\): How soon should someone act on the log message in `groups\.g01`\?/);
 
@@ -65,6 +66,22 @@ test("the text report prints probabilities with every label and the groups for r
   assert.match(out, /Urgency 2\.97 of 3: now 0\.97, this week 0\.03\. Kind: fatal 0\.99, warning 0\.01\./);
   assert.match(out, /^For review, most urgent first/m);
   assert.match(out, /Review: urgency confidence 0\.49 \(threshold 0\.80\)\./);
+});
+
+test("every output gives token counts only, with no dollar cost, rate or price constant", async () => {
+  const { fetchImpl } = exampleFetch();
+  const outputs = {};
+  for (const args of [[], ["--json"], ["--dry-run"], ["--dry-run", "--json"]]) {
+    const { code, out } = await runCli(["examples/debug.log", ...args], { env: KEY_ENV, fetchImpl });
+    assert.equal(code, 0);
+    assert.doesNotMatch(out, /\$\s?\d|per million|cost/i, `output with options [${args.join(" ")}]`);
+    outputs[args.join(" ")] = out;
+  }
+  assert.match(outputs[""], /^Jev: model fixture, 1 request, [\d,]+ input tokens$/m);
+  assert.match(outputs["--dry-run"], /^Estimated total: about [\d,]+ input tokens$/m);
+  assert.ok(JSON.parse(outputs["--json"]).usage.input_tokens > 0);
+  assert.ok(JSON.parse(outputs["--dry-run --json"]).estimated_input_tokens > 0);
+  assert.deepEqual(Object.keys(reportExports).filter((name) => /price|cost/i.test(name)), [], "src/report.mjs exports no price or cost");
 });
 
 test("reads standard input when the file is -", async () => {

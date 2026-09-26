@@ -105,7 +105,7 @@ wp-debuglog-triage 1.0.0
 File: examples/debug.log
 Entries: 422 in 18 groups (479 lines, 1 outside any entry)
 Time span: 2026-09-18 03:09:04 to 2026-09-25 23:38:01 UTC
-Jev: model fixture, 1 request, 12,954 input tokens (about $0.00054)
+Jev: model fixture, 1 request, 12,954 input tokens
 Threshold 0.80: 13 triaged, 5 for review
 
 Triaged, most urgent first
@@ -189,16 +189,15 @@ request it would send.
   request here can hold up to about 80 groups. If answers look off, send fewer groups per request with `--batch`.
 - English messages work best.
 
-## Cost
+## Token use
 
-TypeSafe charges $0.042 per million input tokens for jev-1.13, and output tokens are free. The tool estimates
-about 720 input tokens per group, most of it the text of the two questions. The example's 18 groups are one
-request of about 12,950 tokens, about $0.0005. A log with 500 distinct groups would be about 360,000 tokens in 7
-requests, about $0.015. Run `--dry-run` first to see the estimate for your own log.
+The tool estimates about 720 input tokens per group, most of it the text of the two questions. The example's 18
+groups are one request of about 12,950 tokens. A log with 500 distinct groups would be about 360,000 tokens in 7
+requests. Run `--dry-run` first to see the estimate for your own log.
 
 ## Development
 
-`npm test` runs 25 tests with Node's test runner. They need no key: a fixture stands in for Jev, and any attempt to
+`npm test` runs 26 tests with Node's test runner. They need no key: a fixture stands in for Jev, and any attempt to
 reach the network fails the test. `npm run example` rebuilds the files in `examples/`, and a test checks that they
 match the code.
 

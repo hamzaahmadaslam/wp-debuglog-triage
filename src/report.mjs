@@ -6,24 +6,12 @@ import { KINDS, URGENCY, URGENCY_LABELS, questionsFor, stateFor } from "./questi
 import { describeSource } from "./source.mjs";
 
 export const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
-// USD per million input tokens for jev-1.13 (TypeSafe's models page, 2026-09-26). Output tokens are free.
-export const PRICE_PER_MILLION = 0.042;
 
 const int = (n) => Math.round(n).toLocaleString("en-US");
 const plural = (n, one, many = `${one}s`) => `${int(n)} ${n === 1 ? one : many}`;
 const times = (n) => (n === 1 ? "once" : `${int(n)} times`);
 const clock = (ms) => new Date(ms).toISOString().replace("T", " ").slice(0, 19);
 const iso = (ms) => (ms == null ? null : new Date(ms).toISOString().replace(".000Z", "Z"));
-
-export function costOf(tokens) {
-  return (tokens * PRICE_PER_MILLION) / 1e6;
-}
-
-export function formatCost(usd) {
-  if (usd <= 0) return "$0";
-  if (usd >= 0.01) return `$${usd.toFixed(2)}`;
-  return `$${usd.toFixed(1 - Math.floor(Math.log10(usd)))}`;
-}
 
 function topProbabilities(probabilities, name = (key) => key) {
   return Object.entries(probabilities ?? {})
@@ -81,8 +69,7 @@ export function reportText(log, outcome, ranked, meta) {
     lines.push("", "No log entries found.");
     return `${lines.join("\n")}\n`;
   }
-  const tokens = outcome.usage.input_tokens;
-  lines.push(`Jev: model ${outcome.model ?? meta.model}, ${plural(outcome.requests, "request")}, ${int(tokens)} input tokens (about ${formatCost(costOf(tokens))})`);
+  lines.push(`Jev: model ${outcome.model ?? meta.model}, ${plural(outcome.requests, "request")}, ${int(outcome.usage.input_tokens)} input tokens`);
   lines.push(`Threshold ${meta.threshold.toFixed(2)}: ${int(triaged)} triaged, ${int(ranked.length - triaged)} for review`);
   if (shown.length < ranked.length) lines.push(`Showing the ${int(shown.length)} most urgent of ${plural(ranked.length, "group")}.`);
   const sections = [
@@ -172,7 +159,7 @@ export function dryRunText(log, requests, meta) {
   requests.forEach((request, i) => {
     lines.push(`  request ${i + 1}: ${plural(request.ids.length, "group")}, about ${int(request.estimatedTokens)} input tokens`);
   });
-  lines.push(`Estimated total: about ${int(total)} input tokens, about ${formatCost(costOf(total))} at $${PRICE_PER_MILLION} per million input tokens`);
+  lines.push(`Estimated total: about ${int(total)} input tokens`);
 
   const example = log.groups[0].id;
   lines.push("", `Questions for each group (shown for ${example}; every group gets the same two under its own key):`);
@@ -208,7 +195,6 @@ export function dryRunJson(log, requests, meta) {
     model: meta.model,
     groups_total: log.groups.length,
     estimated_input_tokens: total,
-    estimated_cost_usd: Number(costOf(total).toPrecision(3)),
     requests: requests.map((request) => ({
       groups: request.ids,
       estimated_input_tokens: request.estimatedTokens,

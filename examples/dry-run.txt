@@ -5,7 +5,7 @@ Time span: 2026-09-18 03:09:04 to 2026-09-25 23:38:01 UTC
 
 Would send 1 request to https://api.typesafe.ai/v1/systemone with model jev-latest:
   request 1: 18 groups, about 12,954 input tokens
-Estimated total: about 12,954 input tokens, about $0.00054 at $0.042 per million input tokens
+Estimated total: about 12,954 input tokens
 
 Questions for each group (shown for g01; every group gets the same two under its own key):
 
