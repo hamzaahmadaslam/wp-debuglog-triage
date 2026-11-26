@@ -36,7 +36,7 @@ fixed text in this tool.
 ## Install
 
 ```sh
-npm install -g github:hamzaahmadaslam/wp-debuglog-triage
+npm install -g @hamzaahmadaslam/wp-debuglog-triage
 ```
 
 It needs Node 20 or later and installs no other packages.
